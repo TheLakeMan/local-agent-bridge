@@ -1,0 +1,14 @@
+[Unit]
+Description=Agent Bridge
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/agent-bridge
+ExecStart=/usr/bin/python3 server.py --bind 127.0.0.1 --cert "%h/.config/agent-bridge/cert.pem" --key "%h/.config/agent-bridge/key.pem"
+UMask=0077
+MemoryMax=128M
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

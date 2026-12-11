@@ -1,0 +1,13 @@
+__pycache__/
+/queue/
+/status/
+/acks/
+/artifacts/
+/audit.log
+*.pem
+*.key
+.env
+.env.*
+*.log
+.venv/
+*.pyc

@@ -1,0 +1,26 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Ensure OpenSSL is installed
+        run: |
+          if ! command -v openssl >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y openssl
+          fi
+      - name: Run unit tests
+        run: python3 -m unittest discover -v
